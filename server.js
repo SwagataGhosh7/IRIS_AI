@@ -15,20 +15,10 @@ app.use((_req, res, next) => {
   next();
 });
 
-app.get("/api/config", (_req, res) => {
-  const supabaseUrl = process.env.SUPABASE_URL;
-  const supabaseAnonKey =
-    process.env.SUPABASE_ANON_KEY || process.env.SUPABASE_PUBLISHABLE_KEY;
+const configHandler = require("./api/config");
 
-  res.setHeader("Cache-Control", "no-store");
-  res.setHeader("Content-Type", "application/json; charset=utf-8");
-
-  if (!supabaseUrl || !supabaseAnonKey) {
-    res.status(200).json({ mode: "local" });
-    return;
-  }
-
-  res.status(200).json({ mode: "supabase", supabaseUrl, supabaseAnonKey });
+app.get("/api/config", (req, res) => {
+  configHandler(req, res);
 });
 
 app.get("/styles.css", (_req, res) => {
